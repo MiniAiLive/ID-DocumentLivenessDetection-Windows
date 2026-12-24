@@ -1,25 +1,10 @@
-# ID Document Recognition + Liveness: Setup on a New Windows PC
+# ID Document Recognition + Liveness: Setup on Windows PC
 
 This guide starts from a freshly installed Windows and ends with a working, licensed server. You run the original files. No code changes are needed.
 
-**The steps at a glance**
+# MiniAiLive IDSDK-All-In-One for Windows.
 
-1. [Check the PC](#1-check-the-pc)
-2. [Install the Visual C++ runtime](#2-install-the-visual-c-runtime)
-3. [Install Python](#3-install-python)
-4. [Copy the project and engine files](#4-copy-the-project-and-engine-files)
-5. [Install the Python packages](#5-install-the-python-packages)
-6. [Start the server for the first time](#6-start-the-server-for-the-first-time)
-7. [Get the machine code](#7-get-the-machine-code)
-8. [Request the license key](#8-request-the-license-key)
-9. [Activate the license](#9-activate-the-license)
-10. [Check the license](#10-check-the-license)
-11. [Scan your first document](#11-scan-your-first-document)
-12. [Start and stop it every day](#12-start-and-stop-it-every-day)
-13. [Use it from your own app](#13-use-it-from-your-own-app)
-14. [Fix problems](#14-fix-problems)
-
-You need an internet connection for steps 2, 3 and 5. After setup, scanning and license checks run on the PC itself.
+- [ ] Download the [Latest Full Code SDK (recommended)](https://drive.google.com/file/d/1G-iWkL08TZcoB2emAGREdbXGFjghRosj/view?usp=sharing).
 
 ---
 
