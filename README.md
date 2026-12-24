@@ -1,235 +1,443 @@
-<div align="center">
-   <h1>ID Document Liveness Detection Windows SDK</h1>
-   <img src=https://miniai.live/wp-content/uploads/2024/02/logo_name-1-768x426-1.png alt="MiniAiLive Logo"
-   width="300">
-</div>
+# ID Document Recognition + Liveness: Setup on a New Windows PC
 
-## Welcome to the [MiniAiLive](https://www.miniai.live/)!
-Welcome to the ID Document Liveness Detection SDK! MiniAiLive's Complete Document Liveness Detection Solution for Digital Onboarding here!
-With 70% of fraud in digital onboarding and KYC happening with document fraud—or document presentation attacks—identity verification is a critical line of defense against the financial and reputational damage of document fraud. That’s where document liveness detection software comes in. It detects when an identity document is not genuine but instead a document presentation attack.
-With our product suite, you can address the three most common presentation attacks universally across all the common types of identity documents anywhere in the world without needing to train on document templates.
-Try it out today!
+This guide starts from a freshly installed Windows and ends with a working, licensed server. You run the original files. No code changes are needed.
 
-> **Note**
-> - Our SDK is fully on-premise, processing all happens on hosting server and no data leaves server.
+**The steps at a glance**
 
-## Table of Contents
+1. [Check the PC](#1-check-the-pc)
+2. [Install the Visual C++ runtime](#2-install-the-visual-c-runtime)
+3. [Install Python](#3-install-python)
+4. [Copy the project and engine files](#4-copy-the-project-and-engine-files)
+5. [Install the Python packages](#5-install-the-python-packages)
+6. [Start the server for the first time](#6-start-the-server-for-the-first-time)
+7. [Get the machine code](#7-get-the-machine-code)
+8. [Request the license key](#8-request-the-license-key)
+9. [Activate the license](#9-activate-the-license)
+10. [Check the license](#10-check-the-license)
+11. [Scan your first document](#11-scan-your-first-document)
+12. [Start and stop it every day](#12-start-and-stop-it-every-day)
+13. [Use it from your own app](#13-use-it-from-your-own-app)
+14. [Fix problems](#14-fix-problems)
 
-- [Installation Guide](#installation-guide)
-- [API Details](#api-details)
-- [Gradio Demo](#gradio-demo)
-- [Python Test API Example](#python-test-api-example)
+You need an internet connection for steps 2, 3 and 5. After setup, scanning and license checks run on the PC itself.
 
-## ID-LivenessSDK Installation Guide
+---
 
-### Prerequisites
+## 1. Check the PC
 
-- Python 3.6+
-- Windows
-- CPU: 2 cores or more
-- RAM: 8 GB or more
+| Item | Minimum | Recommended |
+|---|---|---|
+| Windows | 64-bit Windows 10 | 64-bit Windows 11 |
+| Processor | 2 cores | 4 cores |
+| Memory | 4 GB | 8 GB |
+| Free disk space | 4 GB | 8 GB |
 
-### Installation Steps
+To check, open **Settings > System > About**. **System type** must say **64-bit operating system, x64-based processor**.
 
-1. **Download the ID Document Liveness Detection Windows Server Installer:**
+On a new PC, run **Settings > Windows Update** first and restart if it asks.
 
-   Download the Server installer for your operating system from the following link:
-   
-   [Download the On-premise Server Installer](https://drive.google.com/file/d/1V782NK-n2KM-LQn-hmE0p1bW1zG2BzmK/view?usp=sharing)
+### How to open Command Prompt
 
-2. **Install the On-premise Server:**
+Most steps use Command Prompt:
 
-   Run the installer and follow the on-screen instructions to complete the installation.
-   <div align="center">
-      <img src=https://github.com/user-attachments/assets/f50289a4-94de-49e2-b6a7-699f5e8f41d7 alt="install">
-   </div>
+1. Press the **Windows** key.
+2. Type `cmd`.
+3. Press **Enter**.
 
-3. **Request License and Update:**
+To run a command, copy it, right-click in the black window to paste it, and press **Enter**.
 
-   Run MIRequest.exe file to generate a license request file. You can find it here.
-   
-   > CC:\Users\Dev-1\AppData\Local\MiniAiLive\MiniAiLive-IDLiveness-WinServer
+---
 
-   Open it, generate a license request file, and send it to us via email or WhatsApp. We will send the license based on your Unique Request file, then you can upload the license file to allow to use. Refer the below images.
-   <div align="center">
-      <img src="https://github.com/user-attachments/assets/bb44d95c-8627-459a-9030-a5ea853b2112" width="300" />
-      <img src="https://github.com/user-attachments/assets/f7d56833-cf2a-4199-895a-73df30062cbc" width="300" />
-      <img src="https://github.com/user-attachments/assets/1fe95038-79e6-4bf7-b0c9-5002e6b540e9" width="300" />
-      <img src="https://github.com/user-attachments/assets/d0cd7fb6-670e-42b6-8dcf-e32015b96b12" width="300" />
-   </div>
+## 2. Install the Visual C++ runtime
 
-4. **Verify Installation:**
+The engine may need this Microsoft component, and a new Windows usually does not have it.
 
-   After installation, verify that the On-premise Server is correctly installed by checking the task manager:
-   <div align="center">
-      <img src="https://github.com/user-attachments/assets/2a0dea15-8c8b-4fd1-9de2-3be6fec2fc1a" width="300" />
-   </div>
+1. Download it from Microsoft: <https://aka.ms/vs/17/release/vc_redist.x64.exe>
+2. Open the downloaded file.
+3. Tick **I agree** and click **Install**.
+4. Click **Close**. Restart the PC if it asks.
 
-## ID-LivenessSDK API Details
+---
 
-### Endpoint
+## 3. Install Python
 
-- `POST http://127.0.0.1:8093/api/check_id_liveness` ID Document Liveness Detection API
-- `POST http://127.0.0.1:8093/api/check_id_liveness_base64` ID Document Liveness Detection API
-  
-### Request
+1. Open Command Prompt.
+2. Install the official Python install manager:
 
-- **URL:** `http://127.0.0.1:8093/api/check_id_liveness`
-- **Method:** `POST`
-- **Form Data:**
-  - `image`: The image file (PNG, JPG, etc.) to be analyzed. This should be provided as a file upload.
-<img width="1049" alt="Screenshot 2024-07-16 at 5 12 01 AM" src="https://github.com/user-attachments/assets/d8c35a5a-3556-4975-b457-a3e601a7d730">
-
-- **URL:** `http://127.0.0.1:8093/api/check_id_liveness_base64`
-- **Method:** `POST`
-- **Raw Data:**
-  - `JSON Format`:
-    {
-       "image": "--base64 image data here--"
-    }
-<img width="1049" alt="Screenshot 2024-07-16 at 5 11 34 AM" src="https://github.com/user-attachments/assets/6621a288-6bcf-4703-bba2-60c35c05fe84">
-
-### Response
-
-The API returns a JSON object with the ID document liveness detection details. Here is an example response:
-   <div align="center">
-      <img src="https://github.com/user-attachments/assets/e1c03a1b-d29a-495c-891a-26cc48a0a481" />
-   </div>
-
-## Gradio Demo
-
-We have included a Gradio demo to showcase the capabilities of our ID Document Liveness Detection SDK. Gradio is a Python library that allows you to quickly create user interfaces for machine learning models.
-
-### How to Run the Gradio Demo
-
-1. **Install Gradio:**
-
-   First, you need to install Gradio. You can do this using pip:
-
-   ```sh
-   git clone https://github.com/MiniAiLive/ID-DocumentLivenessDetection-Windows-SDK.git
-   pip install -r requirement.txt
-   cd gradio
+   ```bat
+   winget install 9NQ7512CXL7T
    ```
-2. **Run Gradio Demo:**
-   ```sh
-   python app.py
+
+   If it asks you to accept the terms, type `Y` and press **Enter**.
+
+   If `winget` is not recognized, open **Microsoft Store**, search for **Python install manager**, and install it there.
+
+3. **Close Command Prompt and open it again.** The new commands do not work in the old window.
+4. Install Python 3.14:
+
+   ```bat
+   py install 3.14
    ```
-## Python Test API Example
 
-To help you get started with using the API, here is a comprehensive example of how to interact with the ID Document Liveness Detection API using Python. You can use API with another language you want to use like C++, C#, Ruby, Java, Javascript, and more
+   If it asks about adding a folder to PATH, type `Y`.
 
-### Prerequisites
+5. Check it:
 
-- Python 3.6+
-- `requests` library (you can install it using `pip install requests`)
+   ```bat
+   py -3.14 --version
+   ```
 
-### Example Script
+   You should see `Python 3.14` followed by another number.
 
-This example demonstrates how to send an image file to the API endpoint and process the response.
+---
 
-```python
-import requests
+## 4. Copy the project and engine files
 
-# URL of the web API endpoint
-url = 'http://127.0.0.1:8093/api/check_id_liveness'
+1. Create the folder `C:\liveness`.
+2. Copy all the project files into it, so that `app.py` is directly inside `C:\liveness`.
+3. Copy the engine files from MiniAiLive into `C:\liveness\lib\cpu`. If the engine came as a zip, unzip it first.
 
-# Path to the image file you want to send
-image_path = './test_image.jpg'
+The result should look like this:
 
-# Read the image file and send it as form data
-files = {'image': open(image_path, 'rb')}
-
-try:
-    # Send POST request
-    response = requests.post(url, files=files)
-
-    # Check if the request was successful
-    if response.status_code == 200:
-        print('Request was successful!')
-        # Parse the JSON response
-        response_data = response.json()
-        print('Response Data:', response_data)
-    else:
-        print('Request failed with status code:', response.status_code)
-        print('Response content:', response.text)
-
-except requests.exceptions.RequestException as e:
-    print('An error occurred:', e)
+```text
+C:\liveness\
+├── app.py
+├── sdk.py
+├── license_ux.py
+├── http_body.py
+├── requirements.txt
+├── requirements-demo.txt
+├── assets\
+├── demo\
+└── lib\
+    └── cpu\
+        ├── MiniAiIDSDK.dll
+        ├── miniai-eng.dll
+        ├── miniai_idsdk.dat
+        └── all the other engine files
 ```
 
-## Request license
-Feel free to [Contact US](https://www.miniai.live/contact/)  to get a trial License. We are 24/7 online on [WhatsApp](https://wa.me/+19162702374).
+4. Check it in Command Prompt:
 
+   ```bat
+   cd /d C:\liveness
+   dir app.py lib\cpu\MiniAiIDSDK.dll lib\cpu\miniai-eng.dll lib\cpu\miniai_idsdk.dat
+   ```
 
-## Face & IDSDK Online Demo, Resources
-<div style="display: flex; justify-content: center; align-items: center;"> 
-   <table style="text-align: center;">
-      <tr>
-         <td style="text-align: center; vertical-align: middle;"><a href="https://github.com/MiniAiLive"><img src="https://miniai.live/wp-content/uploads/2024/10/new_git-1-300x67.png" style="height: 60px; margin-right: 5px;" title="GITHUB"/></a></td> 
-         <td style="text-align: center; vertical-align: middle;"><a href="https://huggingface.co/MiniAiLive"><img src="https://miniai.live/wp-content/uploads/2024/10/new_hugging-1-300x67.png" style="height: 60px; margin-right: 5px;" title="HuggingFace"/></a></td> 
-         <td style="text-align: center; vertical-align: middle;"><a href="https://demo.miniai.live"><img src="https://miniai.live/wp-content/uploads/2024/10/new_gradio-300x67.png" style="height: 60px; margin-right: 5px;" title="Gradio"/></a></td> 
-      </tr> 
-      <tr>
-         <td style="text-align: center; vertical-align: middle;"><a href="https://docs.miniai.live/"><img src="https://miniai.live/wp-content/uploads/2024/10/a-300x70.png" style="height: 60px; margin-right: 5px;" title="Documentation"/></a></td> 
-         <td style="text-align: center; vertical-align: middle;"><a href="https://www.youtube.com/@miniailive"><img src="https://miniai.live/wp-content/uploads/2024/10/Untitled-1-300x70.png" style="height: 60px; margin-right: 5px;" title="Youtube"/></a></td> 
-         <td style="text-align: center; vertical-align: middle;"><a href="https://play.google.com/store/apps/dev?id=5831076207730531667"><img src="https://miniai.live/wp-content/uploads/2024/10/googleplay-300x62.png" style="height: 60px; margin-right: 5px;" title="Google Play"/></a></td>
-      </tr>
-   </table>
-</div>
+   All four files should be listed. If you see **File Not Found**, a file is missing or in the wrong folder. A common mistake is `lib\cpu\cpu\...`.
 
-## Our Products
+---
 
-### Face Recognition SDK
-| No | Project | Features |
-|----|---------|-----------|
-| 1 | [FaceRecognition-SDK-Docker](https://github.com/MiniAiLive/FaceRecognition-SDK-Docker) | 1:1 & 1:N Face Matching SDK |
-| 2 | [FaceRecognition-SDK-Windows](https://github.com/MiniAiLive/FaceRecognition-SDK-Windows) | 1:1 & 1:N Face Matching SDK |
-| 3 | [FaceRecognition-SDK-Linux](https://github.com/MiniAiLive/FaceRecognition-SDK-Linux) | 1:1 & 1:N Face Matching SDK |
-| 4 | [FaceRecognition-LivenessDetection-SDK-Android](https://github.com/MiniAiLive/FaceRecognition-LivenessDetection-SDK-Android) | 1:1 & 1:N Face Matching, 2D & 3D Face Passive Liveness Detection SDK |
-| 5 | [FaceRecognition-LivenessDetection-SDK-iOS](https://github.com/MiniAiLive/FaceRecognition-LivenessDetection-SDK-iOS) | 1:1 & 1:N Face Matching, 2D & 3D Face Passive Liveness Detection SDK |
-| 6 | [FaceRecognition-LivenessDetection-SDK-CPP](https://github.com/MiniAiLive/FaceRecognition-LivenessDetection-SDK-CPP) | 1:1 & 1:N Face Matching, 2D & 3D Face Passive Liveness Detection SDK |
-| 7 | [FaceMatching-SDK-Android](https://github.com/MiniAiLive/FaceMatching-SDK-Android) | 1:1 Face Matching SDK |
-| 8 | [FaceAttributes-SDK-Android](https://github.com/MiniAiLive/FaceAttributes-SDK-Android) | Face Attributes, Age & Gender Estimation SDK |
+## 5. Install the Python packages
 
-### Face Liveness Detection SDK
-| No | Project | Features |
-|----|---------|-----------|
-| 1 | [FaceLivenessDetection-SDK-Docker](https://github.com/MiniAiLive/FaceLivenessDetection-SDK-Docker) | 2D & 3D Face Passive Liveness Detection SDK |
-| 2 | [FaceLivenessDetection-SDK-Windows](https://github.com/MiniAiLive/FaceLivenessDetection-SDK-Windows) | 2D & 3D Face Passive Liveness Detection SDK |
-| 3 | [FaceLivenessDetection-SDK-Linux](https://github.com/MiniAiLive/FaceLivenessDetection-SDK-Linux) | 2D & 3D Face Passive Liveness Detection SDK |
-| 4 | [FaceLivenessDetection-SDK-Android](https://github.com/MiniAiLive/FaceLivenessDetection-SDK-Android) | 2D & 3D Face Passive Liveness Detection SDK |
-| 5 | [FaceLivenessDetection-SDK-iOS](https://github.com/MiniAiLive/FaceLivenessDetection-SDK-iOS) | 2D & 3D Face Passive Liveness Detection SDK |
+In the same window, run these one at a time:
 
-### ID Document Recognition SDK
-| No | Project | Features |
-|----|---------|-----------|
-| 1 | [ID-DocumentRecognition-SDK-Docker](https://github.com/MiniAiLive/ID-DocumentRecognition-SDK-Docker) | ID Document, Passport, Driver License, Credit Card, MRZ Recognition SDK |
-| 2 | [ID-DocumentRecognition-SDK-Windows](https://github.com/MiniAiLive/ID-DocumentRecognition-SDK-Windows) | ID Document, Passport, Driver License, Credit Card, MRZ Recognition SDK |
-| 3 | [ID-DocumentRecognition-SDK-Linux](https://github.com/MiniAiLive/ID-DocumentRecognition-SDK-Linux) | ID Document, Passport, Driver License, Credit Card, MRZ Recognition SDK |
-| 4 | [ID-DocumentRecognition-SDK-Android](https://github.com/MiniAiLive/ID-DocumentRecognition-SDK-Android) | ID Document, Passport, Driver License, Credit Card, MRZ Recognition SDK |
+```bat
+cd /d C:\liveness
+py -3.14 -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-demo.txt
+```
 
-### ID Document Liveness Detection SDK
-| No | Project | Features |
-|----|---------|-----------|
-| 1 | [ID-DocumentLivenessDetection-SDK-Docker](https://github.com/MiniAiLive/ID-DocumentLivenessDetection-SDK-Docker) | ID Document Liveness Detection SDK |
-| 2 | [ID-DocumentLivenessDetection-SDK-Windows](https://github.com/MiniAiLive/ID-DocumentLivenessDetection-SDK-Windows) | ID Document Liveness Detection SDK |
-| 3 | [ID-DocumentLivenessDetection-SDK-Linux](https://github.com/MiniAiLive/ID-DocumentLivenessDetection-SDK-Linux) | ID Document Liveness Detection SDK |
+- The second command creates a private Python for this project in the `.venv` folder.
+- After the third command, the line starts with `(.venv)`. That means the private Python is active.
+- The last command installs the test page. It is larger and can take a few minutes.
 
-### Web & Desktop Demo
-| No | Project | Features |
-|----|---------|-----------|
-| 1 | [FaceRecognition-IDRecognition-Playground-Next.JS](https://github.com/MiniAiLive/FaceRecognition-IDRecognition-Playground-Next.JS) | FaceSDK & IDSDK Playground |
-| 2 | [FaceCapture-LivenessDetection-Next.JS](https://github.com/MiniAiLive/FaceCapture-LivenessDetection-Next.JS) | Face Capture, Face LivenessDetection, Face Attributes |
-| 3 | [FaceMatching-Windows-App](https://github.com/MiniAiLive/FaceMatching-Windows-App) | 1:1 Face Matching Windows Demo Application |
+It worked if the end says **Successfully installed**.
 
-## About MiniAiLive
-[MiniAiLive](https://www.miniai.live/) is a leading AI solutions company specializing in computer vision and machine learning technologies. We provide cutting-edge solutions for various industries, leveraging the power of AI to drive innovation and efficiency.
+---
 
-## Contact US
-For any inquiries or questions, please contact us on [WhatsApp](https://wa.me/+15168245948).
+## 6. Start the server for the first time
 
-<p align="center">
-<a target="_blank" href="https://t.me/Contact_MiniAiLive"><img src="https://img.shields.io/badge/telegram-@MiniAiLive-blue.svg?logo=telegram" alt="www.miniai.live"></a>&emsp;
-<a target="_blank" href="https://wa.me/+15168245948"><img src="https://img.shields.io/badge/whatsapp-MiniAiLive-blue.svg?logo=whatsapp" alt="www.miniai.live"></a>&emsp;
-</p>
+The server can start without a license. You need this to get the machine code.
+
+1. In the same window, run:
+
+   ```bat
+   set MINIAI_BIND_HOST=127.0.0.1
+   python app.py
+   ```
+
+   The first line keeps the server private to this PC.
+
+2. You will see something like this:
+
+   ```text
+   Machine code (send this to MiniAiLive for your license key — info@miniai.live):
+   MAIMC.eyJyZXYiOjIs...
+   No license file yet.
+   Interactive license entry (TTY).
+
+   Paste your license key, then press Enter (attempt 1/3). Press Enter alone to skip.
+   ```
+
+3. You do not have a key yet, so press **Enter** to skip.
+4. The server continues without a license and shows:
+
+   ```text
+   MiniAiLive IDSDK API listening on http://127.0.0.1:8082
+   ```
+
+5. **Keep this window open.** Closing it stops the server.
+
+A line that says "This is a development server" is normal.
+
+---
+
+## 7. Get the machine code
+
+The machine code identifies this PC. It is one long line that starts with `MAIMC.`
+
+The safest way is to save it to a file, so no character is lost:
+
+1. Leave the server window open.
+2. Open a **second** Command Prompt.
+3. Run:
+
+   ```bat
+   cd /d C:\liveness
+   powershell -NoProfile -Command "(Invoke-RestMethod http://127.0.0.1:8082/api/machine_code).data.machine_code | Set-Content machine-code.txt"
+   notepad machine-code.txt
+   ```
+
+4. Notepad opens with the machine code. Check that it starts with `MAIMC.`
+
+You can also open <http://127.0.0.1:8082/api/machine_code> in a browser. Copy only the text between the quotation marks after `"machine_code":`.
+
+> Each PC has its own machine code. Run this step on the PC where the server will be used, not on another one.
+
+---
+
+## 8. Request the license key
+
+1. Send the machine code to MiniAiLive:
+   - Email: info@miniai.live
+   - WhatsApp: +1 916 270 2374
+   - Telegram: @MiniAiLive
+2. Send it as text or attach `machine-code.txt`. Do not send a screenshot, because the code cannot be copied from it.
+3. Say which license you need:
+
+| License | What it unlocks |
+|---|---|
+| Recognition | Reads the document: text, MRZ, barcodes and photos |
+| Liveness | Checks whether the document is genuine |
+| Recognition + Liveness | Everything |
+
+Example message:
+
+```text
+Hello,
+
+Please send me a license key for ID Document Recognition + Liveness (Windows).
+License type: Recognition + Liveness
+
+Machine code:
+MAIMC.................
+
+Thank you
+```
+
+You will receive a key that starts with `MAI1.` It is also one long line.
+
+---
+
+## 9. Activate the license
+
+Use **one** of these methods. Method A is the easiest to get right.
+
+### Method A: save the key in a file (recommended)
+
+1. In the server window, press **Ctrl + C** to stop the server.
+2. In the same window, run:
+
+   ```bat
+   notepad license.txt
+   ```
+
+3. Notepad asks whether to create a new file. Click **Yes**.
+4. Paste the whole key. It must be one line that starts with `MAI1.`
+5. Press **Ctrl + S** to save, then close Notepad.
+6. Start the server again:
+
+   ```bat
+   python app.py
+   ```
+
+7. Wait for these lines:
+
+   ```text
+   Activating license.txt …
+   License OK.
+   Initializing SDK (first run may take up to a minute)…
+   SDK ready.
+   ```
+
+**`SDK ready.`** means the license and the engine both work.
+
+### Method B: paste the key when the server asks
+
+1. Stop the server with **Ctrl + C**, then run `python app.py`.
+2. When you see **Paste your license key**, right-click to paste the key and press **Enter**.
+3. Wait for **`SDK ready.`** You have three tries. The server saves the key as `license.txt` for you.
+
+### Method C: activate while the server is running
+
+1. Save the key in a file named `mykey.txt` in `C:\liveness`.
+2. In a second Command Prompt, run:
+
+   ```bat
+   cd /d C:\liveness
+   curl.exe -X POST http://127.0.0.1:8082/api/activate --data-binary @mykey.txt
+   ```
+
+3. The answer should contain `"message": "Activated"`.
+
+You activate only once. The server reads `license.txt` each time it starts. Keep a backup copy of the key.
+
+---
+
+## 10. Check the license
+
+With the server running, open <http://127.0.0.1:8082/api/license_status> in a browser. For a full license, you should see:
+
+```json
+{
+  "status": "ok",
+  "code": 0,
+  "message": "OK",
+  "data": {
+    "licensed": true,
+    "level": 2,
+    "levelName": "RECOGNITION_LIVENESS",
+    "recognition": true,
+    "authenticity": true,
+    "label": "Recognition + Liveness"
+  }
+}
+```
+
+`"licensed": true` means the key is active. `authenticity` is the liveness feature.
+
+---
+
+## 11. Scan your first document
+
+1. Keep the server window open.
+2. Open a second Command Prompt and run:
+
+   ```bat
+   cd /d C:\liveness
+   .venv\Scripts\activate.bat
+   python demo
+   ```
+
+3. If Windows Firewall asks about access, click **Cancel**. The page still works on this PC.
+4. Open <http://127.0.0.1:9082> in a browser.
+5. Choose a sample, or add your own **Front** image, and the **Back** if the document has one.
+6. Click **Recognize**.
+7. Read the result:
+   - **Fields:** the text read from the document
+   - **Liveness:** the authenticity checks
+   - **Images:** the portrait, signature and cropped document
+   - **Raw JSON:** the full answer from the server
+
+For good results, show all four corners, avoid blur and glare, and photograph the original document.
+
+---
+
+## 12. Start and stop it every day
+
+**Start the server:**
+
+```bat
+cd /d C:\liveness
+.venv\Scripts\activate.bat
+set MINIAI_BIND_HOST=127.0.0.1
+python app.py
+```
+
+Wait for `SDK ready.` You do not need the internet, the machine code or the key again.
+
+**Start the test page (optional), in a second window:**
+
+```bat
+cd /d C:\liveness
+.venv\Scripts\activate.bat
+python demo
+```
+
+**Stop:** press **Ctrl + C** in each window.
+
+The server does not start with Windows when you run it this way. Start it again after each restart.
+
+---
+
+## 13. Use it from your own app
+
+Send images to the server and read the JSON answer.
+
+| Address | What it returns |
+|---|---|
+| `POST /api/check_id_full` | Document data and liveness |
+| `POST /api/check_id` | Document data only |
+| `POST /api/check_id_liveness` | Liveness only |
+| `POST /api/check_mrz` | MRZ and barcodes only |
+
+Example, run in the folder that contains the images:
+
+```bat
+curl.exe -F image=@front.jpg -F image2=@back.jpg http://127.0.0.1:8082/api/check_id_full
+```
+
+`image` is the front. `image2` is the back and is optional.
+
+In the answer, look at:
+
+- `data.documentName`: the document type
+- `data.ocr`: the text read from the document
+- `data.authenticity.overall`: the liveness result (`success`, `fail` or `notChecked`)
+
+`"status": "ok"` only means the request worked. It does not mean the document is genuine.
+
+**Other computers:** the server has no password, so keep it private if you can. If other computers must connect, leave out the `set MINIAI_BIND_HOST=127.0.0.1` line, allow **Private networks** in the Windows Firewall message, and never open the port to the internet.
+
+See `DOCUMENTATION.md` for every option and field.
+
+---
+
+## 14. Fix problems
+
+### Installation
+
+| Problem | What to do |
+|---|---|
+| `py` is not recognized | Close Command Prompt and open it again. If it still fails, repeat step 3 |
+| `No module named flask` or `gradio` | Run `.venv\Scripts\activate.bat`, then repeat the `pip install` commands in step 5 |
+| `can't open file ... app.py` | You are in the wrong folder. Run `cd /d C:\liveness` |
+
+### Engine
+
+| Problem | What to do |
+|---|---|
+| `missing ... MiniAiIDSDK.dll` | The engine files are not directly in `lib\cpu`. Repeat step 4 |
+| `Could not find module` or `WinError 126` | An engine file or the Visual C++ runtime is missing. Repeat steps 2 and 4 |
+| `SDK init failed.` | Check that every engine file was copied, that 4 GB of disk space is free, and close large programs. Then try again |
+| Port 8082 is already in use | Another copy is running. Close it, or run `set PORT=8090` before `python app.py` and again before `python demo` |
+
+### License
+
+| Message | What to do |
+|---|---|
+| `That does not look like a license key` | Copy the whole key again, including `MAI1.` |
+| `Activation failed (code 1)` | The key is not valid for this PC. Use Method C to see the exact reason |
+| `Activation failed (code 2)` | The key has expired. Ask MiniAiLive for a new one |
+| `LICENSE_INVALID_FORMAT` | Part of the key is missing. Paste the whole line |
+| `LICENSE_INVALID_SIGNATURE` | The key was changed while copying. Copy it again |
+| `LICENSE_MACHINE_MISMATCH` | The key is for another PC. Send this PC's machine code |
+| `LICENSE_WRONG_PRODUCT` | The key is for another product. Ask for the ID Document product |
+| `LICENSE_CLOCK_TAMPER` | Set the correct date and time in **Settings > Time & language**, then restart the server |
+| `Not Activated.` when you scan | Finish step 9 first |
+| `license.txt` is ignored | The file may be named `license.txt.txt`. Run `dir license*` to check |
+
+If you still need help, send MiniAiLive the last lines from the server window and your machine code.
